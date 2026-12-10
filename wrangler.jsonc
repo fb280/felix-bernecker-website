@@ -1,0 +1,12 @@
+{
+  // Konfiguration für Cloudflare: liefert den Ordner "public" als Website aus.
+  "name": "felix-bernecker",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    { "pattern": "felix-bernecker.de", "custom_domain": true },
+    { "pattern": "www.felix-bernecker.de", "custom_domain": true }
+  ]
+}
