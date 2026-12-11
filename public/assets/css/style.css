@@ -544,3 +544,4 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 @media(max-width:420px){.nav-sichern{display:none}}
 .bk-terms{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(181,148,91,.08);border-radius:0 6px 6px 0;font-size:14px;line-height:1.5;color:var(--on-green)}
 .bk-consent{min-height:360px}
+.bk-info .bk-terms{font-size:16px;line-height:1.55}.bk-info .bk-desc{font-size:14px;line-height:1.5}
