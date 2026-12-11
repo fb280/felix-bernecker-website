@@ -279,7 +279,8 @@ a{color:inherit}
 .bk-consent-title{margin:0;font-size:22px;font-weight:700;color:#fff}
 .bk-consent-text{margin:12px auto 24px;max-width:440px;font-size:14px;line-height:1.55;color:var(--on-green-muted)}
 .bk-consent-text a{color:var(--gold-light)}
-.bk-calendly .calendly-inline-widget{width:100%;min-width:300px;height:700px}
+.bk-calendly .calendly-inline-widget{width:100%;min-width:300px;min-height:700px}
+.bk-calendly .calendly-inline-widget iframe{display:block}
 .bk-loading{margin:0;padding:120px 20px;text-align:center;color:var(--on-green-muted);font-size:15px}
 .bk-cal:has(iframe) .bk-loading,.bk-cal:has(iframe) .bk-fallback{display:none}
 .bk-fallback{margin:6px 0 4px;text-align:center;font-size:13px;color:#8FA197}
