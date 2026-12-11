@@ -541,3 +541,4 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 .cc-btn.cc-yes:hover{background:var(--green-2)}
 @media(max-width:640px){.cc-banner{right:12px;left:12px;bottom:12px;width:auto}}
 @media(prefers-reduced-motion:reduce){.cc-banner{transition:none}}
+@media(max-width:420px){.nav-sichern{display:none}}
