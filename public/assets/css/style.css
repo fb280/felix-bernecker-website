@@ -279,7 +279,7 @@ a{color:inherit}
 .bk-consent-title{margin:0;font-size:22px;font-weight:700;color:#fff}
 .bk-consent-text{margin:12px auto 24px;max-width:440px;font-size:14px;line-height:1.55;color:var(--on-green-muted)}
 .bk-consent-text a{color:var(--gold-light)}
-.bk-calendly .calendly-inline-widget{width:100%;min-width:300px;min-height:700px}
+.bk-calendly .calendly-inline-widget{width:100%;min-width:300px;min-height:520px}
 .bk-calendly .calendly-inline-widget iframe{display:block}
 .bk-loading{margin:0;padding:120px 20px;text-align:center;color:var(--on-green-muted);font-size:15px}
 .bk-cal:has(iframe) .bk-loading,.bk-cal:has(iframe) .bk-fallback{display:none}
@@ -542,3 +542,5 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 @media(max-width:640px){.cc-banner{right:12px;left:12px;bottom:12px;width:auto}}
 @media(prefers-reduced-motion:reduce){.cc-banner{transition:none}}
 @media(max-width:420px){.nav-sichern{display:none}}
+.bk-terms{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(181,148,91,.08);border-radius:0 6px 6px 0;font-size:14px;line-height:1.5;color:var(--on-green)}
+.bk-consent{min-height:360px}
