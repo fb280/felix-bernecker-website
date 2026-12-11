@@ -354,8 +354,12 @@
         <p class="tk-fine">Einmal pro Agentur kostenlos<br>Für Agenturen ab 20.000&nbsp;€ Monatsumsatz</p>
       </div>
       <div class="bk-cal">
-        <div id="my-cal-inline-va60"></div>
-        <p class="bk-fallback">Kalender lädt nicht? <a href="https://cal.com/felix-bernecker-squvhg/va60?overlayCalendar=true&amp;layout=month_view" target="_blank" rel="noopener">Hier direkt buchen</a></p>
+        <div id="calendly-box" class="bk-consent">
+          <p class="bk-consent-title">Hier erscheint dein Buchungskalender</p>
+          <p class="bk-consent-text">Für den Kalender brauche ich deine Zustimmung zu Cookies und Drittanbieter-Diensten. Mit einem Klick auf „Kalender anzeigen“ stimmst du zu – oder du buchst direkt bei Calendly.</p>
+          <button type="button" class="btn" id="calendly-load">Kalender anzeigen <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="bk-fallback">Lieber direkt bei Calendly? <a href="https://calendly.com/fb-felix-bernecker/kostenloses-call-review" target="_blank" rel="noopener">Hier buchen</a></p>
       </div>
     </div>
   </div>
@@ -425,71 +429,36 @@
 <footer class="site-footer">
   <div class="inner">
     <span>© 2026 Felix Bernecker · Sparringspartner für B2B-Vertrieb</span>
-    <nav aria-label="Links"><a class="foot-li" href="https://www.linkedin.com/in/felix-bernecker/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+    <nav aria-label="Links"><a class="foot-li" href="https://www.linkedin.com/in/felix-bernecker/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="#" data-cookie-settings>Cookie-Einstellungen</a></nav>
   </div>
 </footer>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/consent.js"></script>
 <script>
-/* Cal.com-Buchungskalender: wird erst geladen, wenn der Buchungsbereich in die Nähe kommt */
+/* Calendly-Buchungskalender: wird direkt angezeigt, sobald der Besucher im Cookie-Banner zugestimmt hat */
 (function () {
-  var box = document.getElementById("my-cal-inline-va60");
+  var box = document.getElementById("calendly-box");
   if (!box) return;
-  var started = false;
-  function loadCal() {
-    if (started) return; started = true;
-    (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-    Cal("init", "va60", { origin: "https://app.cal.com" });
-    Cal.config = Cal.config || {};
-    Cal.config.forwardQueryParams = true;
-    Cal.ns.va60("inline", {
-      elementOrSelector: "#my-cal-inline-va60",
-      config: { layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "dark" },
-      calLink: "felix-bernecker-squvhg/va60"
-    });
-    Cal.ns.va60("ui", {
-      theme: "dark",
-      hideEventTypeDetails: true,
-      layout: "month_view",
-      cssVarsPerTheme: {
-        dark: {
-          "cal-brand": "#B5945B",
-          "cal-brand-emphasis": "#CDB07D",
-          "cal-brand-text": "#0E241D",
-          "cal-brand-accent": "#0E241D",
-          "cal-brand-subtle": "#8A6D3B",
-          "cal-bg": "#163A2E",
-          "cal-bg-subtle": "#1D4637",
-          "cal-bg-emphasis": "#2A5646",
-          "cal-bg-muted": "#133227",
-          "cal-text": "#F3F5F2",
-          "cal-text-emphasis": "#FFFFFF",
-          "cal-text-subtle": "#B4C3BB",
-          "cal-text-muted": "#6F857A",
-          "cal-border": "#2A5646",
-          "cal-border-subtle": "#23503F",
-          "cal-border-muted": "#1D4637",
-          "cal-border-emphasis": "#B5945B",
-          "cal-border-booker": "#163A2E",
-          "cal-border-booker-width": "0px",
-          "radius": "6px"
-        }
-      }
-    });
+  var url = "https://calendly.com/fb-felix-bernecker/kostenloses-call-review?hide_gdpr_banner=1&hide_event_type_details=1&hide_landing_page_details=1&background_color=163a2e&text_color=f3f5f2&primary_color=b5945b";
+  var loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    box.className = "bk-calendly";
+    box.innerHTML = "";
+    var w = document.createElement("div");
+    w.className = "calendly-inline-widget";
+    w.setAttribute("data-url", url);
+    box.appendChild(w);
+    var sc = document.createElement("script");
+    sc.src = "https://assets.calendly.com/assets/external/widget.js";
+    sc.async = true;
+    document.body.appendChild(sc);
   }
-  /* Platzhalter entfernen, sobald der Kalender da ist */
-  var mo = new MutationObserver(function () {
-    if (box.querySelector("iframe")) {
-      var f = document.querySelector(".bk-fallback"); if (f) f.style.display = "none";
-      mo.disconnect();
-    }
-  });
-  mo.observe(box, { childList: true, subtree: true });
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { loadCal(); io.disconnect(); } }, { rootMargin: "800px 0px" });
-    io.observe(box);
-  } else { loadCal(); }
-  document.querySelectorAll('a[href="#buchen"]').forEach(function (a) { a.addEventListener("click", loadCal); });
+  if (window.fbConsent && window.fbConsent.get() === "yes") load();
+  window.addEventListener("fb-consent", function (e) { if (e.detail === "yes") load(); });
+  var btn = document.getElementById("calendly-load");
+  if (btn) btn.addEventListener("click", function () { window.fbConsent ? window.fbConsent.accept() : load(); });
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d9c7aa5cabe84cd9ab309c8280831e5c"}'></script><!-- End Cloudflare Web Analytics -->
